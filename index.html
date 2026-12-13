@@ -689,107 +689,53 @@ function drawPawShield(x,y,t){const p=center(x,y),r=cell*.49;ctx.save();ctx.tran
 
 // Chester is a white chibi kitten with soft grey tabby stripes.
 function drawChester(x,y,t,chesterSkin=selectedChesterSkin){
-
- const p=center(x,y),u=cell/34,walk=playing&&!paused&&t-lastDragonWalkAt<190;
-
- const bob=walk?Math.abs(Math.sin(t/88))*2.3:Math.sin(t/330)*.65;
-
- ctx.save();ctx.translate(p.x,p.y+bob);ctx.scale(u,u);ctx.lineCap='round';ctx.lineJoin='round';
-
- ctx.shadowColor=chesterSkin==='pumpkin'?'#ffa844':'#cbd7f4';ctx.shadowBlur=chesterSkin==='pumpkin'?20:11;ctx.strokeStyle='#8b90a0';ctx.lineWidth=1.8;
-
- // Wavy striped tail behind Chester.
-
- ctx.beginPath();ctx.moveTo(10,12);ctx.bezierCurveTo(23,9,28,-1,18,-10);ctx.strokeStyle='#b3bac9';ctx.lineWidth=7;ctx.stroke();
-
- ctx.strokeStyle='#6f7889';ctx.lineWidth=2.7;for(const k of [0,1,2]){ctx.beginPath();ctx.moveTo(19+k*2,8-k*6);ctx.lineTo(24+k*1.1,7-k*6);ctx.stroke()}
-
- ctx.strokeStyle='#9399a6';ctx.lineWidth=1.7;
-
- // Little feet.
-
- for(const side of [-1,1]){ctx.fillStyle='#f9fbff';ctx.beginPath();ctx.ellipse(side*8,18,6,4.6,0,0,Math.PI*2);ctx.fill();ctx.stroke()}
-
- // Costume replaces Chester's body with a rounded glowing pumpkin.
-
- if(chesterSkin==='pumpkin'){
-
-  ctx.save();ctx.shadowColor='#ffbb52';ctx.shadowBlur=18+Math.sin(t/390)*3;
-
-  ctx.fillStyle='#f68a24';ctx.strokeStyle='#b15c24';ctx.lineWidth=1.7;
-
-  ctx.beginPath();ctx.ellipse(0,8,13.5,13.7,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-
-  ctx.shadowBlur=0;ctx.strokeStyle='#cc671c';ctx.lineWidth=1.2;
-
-  for(const stripe of [-7,-3.5,3.5,7]){ctx.beginPath();ctx.moveTo(stripe, -4);ctx.quadraticCurveTo(stripe*1.55,9,stripe,20);ctx.stroke()}
-
-  ctx.fillStyle='#ffb752';ctx.beginPath();ctx.ellipse(-4,5,3,8,-.25,0,Math.PI*2);ctx.fill();ctx.restore();
-
+ const pumpkin=chesterSkin==='pumpkin',menu=ctx.canvas.id==='mascot',game=ctx.canvas===C;
+ const step=game&&playing&&!paused&&t-lastDragonWalkAt<190?Math.sin(t/73):0;
+ const pen='#342449',fur='#fffdf8',tabby='#9b9aba',orange='#ff972c';
+ const shape=(d,f,w=1.65)=>ink(d,f,pen,w);
+ sticker(x,y,(pumpkin?1.5:0)+.48*Math.sin(t/340)-Math.abs(step),menu?32:game?41:26);
+ ctx.save();ctx.translate(9,12);ctx.rotate(.13*Math.sin(t/310));
+ ink('M0 0Q10 1 9 -7Q9 -10 7 -10',null,pen,6.6);
+ ink('M0 0Q10 1 9 -7Q9 -10 7 -10',null,tabby,3.55);
+ ink('M6 -5L10 -5M4 -2L6 1',null,fur,1.35);ctx.restore();
+ for(const a of [-1,1]){
+  ctx.save();ctx.scale(a,1);ctx.translate(0,a*step*1.55);
+  shape('M3 13Q7 10 11 13C15 18 2 20 3 13Z',fur);ctx.restore()
+ }
+ if(pumpkin){
+  shape('M-12 3Q-19 8 -12 14Q-9 17 -5 15Q0 18 5 15Q9 17 12 14Q19 8 12 3Z',orange);
+  ink('M-8 5Q-12 10 -7 15M8 5Q12 10 7 15',null,'#b84c29',1.25);
+  ink('M-6 10L-3 7L-2 10ZM6 10L3 7L2 10ZM-5 11Q0 14 5 11Q0 18 -5 11Z',pen,null)
  }else{
-
- ctx.fillStyle='#f9fbff';ctx.beginPath();ctx.ellipse(0,8,12.7,14,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-
- ctx.fillStyle='#e8edf4';ctx.beginPath();ctx.ellipse(0,11,7.6,8.4,0,0,Math.PI*2);ctx.fill();
-
- ctx.strokeStyle='#a3a9b7';ctx.lineWidth=2.4;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*11,4);ctx.lineTo(side*6,8);ctx.stroke()}
-
+  shape('M-9 3Q-15 16 0 15Q15 16 9 3Z',fur);
+  shape('M-10 4Q0 8 10 4L9 8Q0 11 -9 8Z','#54dfc2',1.3);
+  circle(0,10,3,pen);circle(0,10,1.9,'#ffcb42')
  }
-
- // Ears, pink inside.
-
- ctx.fillStyle='#f8fbff';ctx.strokeStyle='#888f9d';ctx.lineWidth=1.9;
-
- for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*8,-14);ctx.lineTo(side*14,-28);ctx.lineTo(side*1,-23);ctx.closePath();ctx.fill();ctx.stroke();
-
- ctx.fillStyle='#f4b6c8';ctx.beginPath();ctx.moveTo(side*8,-17);ctx.lineTo(side*12,-25);ctx.lineTo(side*3,-22);ctx.closePath();ctx.fill()}
-
- // Round head.
-
- ctx.fillStyle='#fff';ctx.strokeStyle='#8d95a5';ctx.beginPath();ctx.ellipse(0,-10,15.8,14.2,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-
- // Distinctive grey tabby forehead and cheek stripes.
-
- ctx.strokeStyle='#abb2c0';ctx.lineWidth=2.4;
-
- for(const n of [-1,0,1]){ctx.beginPath();ctx.moveTo(n*4,-22);ctx.lineTo(n*3,-16);ctx.stroke()}
-
- for(const side of [-1,1])for(const z of [0,1]){ctx.beginPath();ctx.moveTo(side*14,-12+z*5);ctx.lineTo(side*10,-11+z*5);ctx.stroke()}
-
- // Eyes and pink nose.
-
- const blink=Math.sin(t/520)>.985;
-
- ctx.fillStyle='#485c70';for(const side of [-1,1]){ctx.beginPath();if(blink)ctx.ellipse(side*6,-11,2.9,.7,0,0,Math.PI*2);else ctx.ellipse(side*6,-11,2.6,3.7,0,0,Math.PI*2);ctx.fill();
-
- ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(side*6-.7,-12.3,.75,0,Math.PI*2);ctx.fill();ctx.fillStyle='#485c70'}
-
- ctx.fillStyle='#f2a7b8';ctx.beginPath();ctx.moveTo(-2,-5);ctx.lineTo(2,-5);ctx.lineTo(0,-2.5);ctx.closePath();ctx.fill();
-
- ctx.strokeStyle='#8e8e9e';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-2.5);ctx.lineTo(0,-.7);ctx.quadraticCurveTo(-3,2,-5,-1);ctx.moveTo(0,-.7);ctx.quadraticCurveTo(3,2,5,-1);ctx.stroke();
-
- ctx.strokeStyle='#b2b5bf';for(const side of [-1,1])for(let i=0;i<2;i++){ctx.beginPath();ctx.moveTo(side*4,-3+i*2);ctx.lineTo(side*15,-4+i*4);ctx.stroke()}
-
- if(chesterSkin==='pumpkin'){
-
- // Pumpkin-lid hat sitting between Chester's ears, with a little green stalk and leaves.
-
- ctx.save();ctx.shadowColor='#ffba51';ctx.shadowBlur=12;
-
- ctx.fillStyle='#ef8b2b';ctx.strokeStyle='#ac5e28';ctx.lineWidth=1.3;
-
- ctx.beginPath();ctx.moveTo(-12,-24);ctx.quadraticCurveTo(-9,-33,0,-31);ctx.quadraticCurveTo(10,-33,12,-24);ctx.quadraticCurveTo(1,-20,-12,-24);ctx.fill();ctx.stroke();
-
- ctx.shadowBlur=0;ctx.fillStyle='#448a42';ctx.beginPath();ctx.moveTo(-1,-30);ctx.quadraticCurveTo(-4,-37,1,-38);ctx.quadraticCurveTo(5,-36,3,-31);ctx.closePath();ctx.fill();
-
- ctx.fillStyle='#6da94f';ctx.beginPath();ctx.ellipse(6,-32,5,2.8,-.35,0,Math.PI*2);ctx.fill();ctx.restore();
-
+ for(const i of [-1,1]){ctx.save();ctx.scale(i,1);shape('M7 4C3 11 14 12 12 5Z',fur,1.25);ctx.restore()}
+ ctx.save();ctx.translate(0,pumpkin?-.75:0);
+ shape('M-14 -6L-14 -16Q-14 -19 -11 -17L-5 -12Q0 -13 5 -12L11 -17Q14 -19 14 -16L14 -6C21 10 -21 10 -14 -6Z',fur,1.9);
+ for(const i of [-1,1]){
+  ctx.save();ctx.scale(i,1);
+  ink('M8 -11L12 -15L12 -8Z','#ff98ae',null);
+  ink('M14 -5L10 -4L14 -2ZM14 -1L10 0L13 1Z',tabby,null);
+  ink('M4 -11L3 -7L6 -11Z',tabby,null);
+  ctx.save();ctx.scale(1,.53);circle(9,3,2.4,'#ffacc4');ctx.restore();
+  ink('M11 1L17 0M11 2L16 4',null,pen,1.12);
+  ctx.restore();
+  if(t%3700<135)ink('M'+(6*i-2.5)+' -1q2.5 -3 5 0',null,pen,1.6);
+  else{circle(6*i,-2.5,2.95,pen);circle(6*i-.8,-3.45,1.02,'white')}
  }
-
- ctx.restore();
-
+ ink('M-1.6 -11.6Q0 -2 1.6 -11.6Z',tabby,null);
+ ink('M-1.5 -1L1.5 -1L0 .6Z','#ff88a5',pen,.72);
+ ink('M0 .6Q-1.4 3.5 -3.4 1.3M0 .6Q1.4 3.5 3.4 1.3',null,pen,1.17);
+ if(pumpkin){
+  shape('M-8 -11Q-8 -17 -2 -16Q1 -18 4 -16Q8 -16 8 -11Q0 -8 -8 -11Z',orange,1.45);
+  ink('M-4 -11Q-4 -14 -2 -15M4 -11Q4 -14 2 -15',null,'#bc4e23',1);
+  shape('M-1 -16Q-1 -21 -4 -21L-1 -22Q2 -21 1 -16Z','#48bd86',1.25);
+  shape('M0 -17Q2 -22 9 -20Q7 -15 0 -17Z','#7fe474',1.2)
+ }
+ ctx.restore();ctx.restore()
 }
-
 let lastDragonWalkAt=-10000;
 
 function skinEffect(x,y,t,skinId){
@@ -821,7 +767,7 @@ function bushWall(X,Y,size,tone){ctx.save();ctx.shadowColor=tone==='a'?'#2f613c'
 function drawSecretStar(t){if(!secretStar||secretStar.taken)return;let p=center(secretStar.x,secretStar.y),r=cell*.24*(1+Math.sin(t/200)*.08);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.sin(t/900)*.22);ctx.shadowColor='#ffe86d';ctx.shadowBlur=22;ctx.fillStyle='#ffdb51';ctx.strokeStyle='#fff7c0';ctx.lineWidth=Math.max(1,cell*.055);ctx.beginPath();for(let j=0;j<10;j++){let a=-Math.PI/2+j*Math.PI/5,R=j%2?r*.45:r;let x=Math.cos(a)*R,y=Math.sin(a)*R;if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
 function drawSpeedPotion(x,y,t){sticker(x,y,Math.sin(t/240));ink('M-4 -10H4V-5Q17 11 6 13H-6Q-17 11 -4 -5Z','#57ceff','#26366b',2);ink('M-6 -13H6V-9H-6Z','#ffba62','#26366b');ink('M0 -3L-5 5H0L-1 11L5 2H1L3 -3Z','#fff',null);ctx.restore()}
 function yellowPortal(h,t){const left=h.readyAt-t;door(h.x,h.y,t,left<=0,true);if(left>0){sticker(h.x,h.y);ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillStyle='white';ctx.fillText(Math.ceil(left/1000),0,6);ctx.restore()}}
-let previewSkin=selectedSkin,previewEnemySkin=selectedEnemySkin;let previewPlayStart=0,previewPlayingSkin=null,previewAnimFrame=0,previewFlap=0,previewSleep=false;const shopPanel=document.getElementById('shopPanel'),skinGrid=document.getElementById('skinGrid');function setShopMode(mode){if(mode!=='dragons'){previewPlayingSkin=null;if(previewAnimFrame){cancelAnimationFrame(previewAnimFrame);previewAnimFrame=0}}shopMode=mode;if(mode!=='dragons')previewIsChester=false;document.getElementById('shopTabDragons').classList.toggle('active',mode==='dragons');document.getElementById('shopTabCharacters').classList.toggle('active',mode==='characters');document.getElementById('shopTabEnemies').classList.toggle('active',mode==='enemies');document.getElementById('shopTabBonuses').classList.toggle('active',mode==='bonuses');document.getElementById('shopTabExchange').classList.toggle('active',mode==='exchange');document.getElementById('shopTitle').textContent=mode==='dragons'?'🎨 Скины':mode==='characters'?'🐱 Магазин персонажей':mode==='enemies'?'🛍️ Магазин врагов':mode==='exchange'?'🔄 Обмен приманок':'✨ Магазин бонусов';refreshShop()}function drawShopPreview(){const canvas=document.getElementById('skinPreview'),pc=canvas.getContext('2d');pc.clearRect(0,0,canvas.width,canvas.height);const oldCtx=ctx,oldCell=cell,oldOffX=offx,oldOffY=offy;try{ctx=pc;cell=64;offx=(canvas.width-cell)/2;offy=(canvas.height-cell)/2+2;ctx.save();ctx.setTransform(1,0,0,1,0,0);if(shopMode==='dragons'&&previewIsChester){document.getElementById('gryReplay').hidden=true;drawChester(0,0,performance.now(),previewChesterSkin);document.getElementById('previewName').textContent=previewChesterSkin==='pumpkin'?'🎃 Честер в тыкве':'🐱 Классический Честер';document.getElementById('previewStatus').textContent=previewChesterSkin==='pumpkin'?'✨ Светящаяся тыква с листиком на шляпке!':'Белый котик с серыми полосками.'}else if(shopMode==='dragons'){const skin=skinInfo.find(s=>s.id===previewSkin)||skinInfo[0];const elapsed=performance.now()-previewPlayStart,active=previewPlayingSkin===skin.id&&elapsed<3400,phase=elapsed/1000;
+let previewSkin=selectedSkin,previewEnemySkin=selectedEnemySkin;let previewPlayStart=0,previewPlayingSkin=null,previewAnimFrame=0,previewFlap=0,previewSleep=false;const shopPanel=document.getElementById('shopPanel'),skinGrid=document.getElementById('skinGrid');function setShopMode(mode){if(mode!=='dragons'){previewPlayingSkin=null;if(previewAnimFrame){cancelAnimationFrame(previewAnimFrame);previewAnimFrame=0}}shopMode=mode;if(mode!=='dragons')previewIsChester=false;document.getElementById('shopTabDragons').classList.toggle('active',mode==='dragons');document.getElementById('shopTabCharacters').classList.toggle('active',mode==='characters');document.getElementById('shopTabEnemies').classList.toggle('active',mode==='enemies');document.getElementById('shopTabBonuses').classList.toggle('active',mode==='bonuses');document.getElementById('shopTabExchange').classList.toggle('active',mode==='exchange');document.getElementById('shopTitle').textContent=mode==='dragons'?'🎨 Скины':mode==='characters'?'🐱 Магазин персонажей':mode==='enemies'?'🛍️ Магазин врагов':mode==='exchange'?'🔄 Обмен приманок':'✨ Магазин бонусов';refreshShop()}function drawShopPreview(){const canvas=document.getElementById('skinPreview'),pc=canvas.getContext('2d');pc.clearRect(0,0,canvas.width,canvas.height);const oldCtx=ctx,oldCell=cell,oldOffX=offx,oldOffY=offy;try{ctx=pc;cell=64;offx=(canvas.width-cell)/2;offy=(canvas.height-cell)/2+2;ctx.save();ctx.setTransform(1,0,0,1,0,0);if(shopMode==='dragons'&&previewIsChester){document.getElementById('gryReplay').hidden=true;drawChester(0,0,performance.now(),previewChesterSkin);document.getElementById('previewName').textContent=previewChesterSkin==='pumpkin'?'🎃 Честер в тыкве':'🐱 Классический Честер';document.getElementById('previewStatus').textContent=previewChesterSkin==='pumpkin'?'✨ Тыквенный костюм и шапочка с листиком!':'Белый котик с серыми полосками.'}else if(shopMode==='dragons'){const skin=skinInfo.find(s=>s.id===previewSkin)||skinInfo[0];const elapsed=performance.now()-previewPlayStart,active=previewPlayingSkin===skin.id&&elapsed<3400,phase=elapsed/1000;
  const sleeping=active&&elapsed<1500,waking=active&&elapsed>=1500&&elapsed<2050,waving=active&&elapsed>=2050;
  const rise=active?Math.min(1,Math.max(0,(elapsed-1480)/680)):1;
  const bodySquash=1;
@@ -849,7 +795,7 @@ let previewSkin=selectedSkin,previewEnemySkin=selectedEnemySkin;let previewPlayS
   if(sleeping){ctx.globalAlpha=.7+.25*Math.sin(phase*4);ctx.fillText('💤',canvas.width*.79,canvas.height*.22)}
   else if(waving){ctx.fillText('💜',canvas.width*.76,canvas.height*.23);ctx.fillText('✨',canvas.width*.24,canvas.height*.42)}
   ctx.restore()}
- document.getElementById('gryReplay').hidden=false;document.getElementById('previewName').textContent=skin.emoji+' '+skin.name;document.getElementById('previewStatus').textContent=active?(sleeping?'💤 '+skin.name+' сладко спит и мурчит…':waking?'🐉 '+skin.name+' просыпается…':'🐾 '+skin.name+' машет тебе лапкой!'):selectedSkin===skin.id?'Этот дракон сейчас выбран.':ownedSkins.includes(skin.id)?'Скин уже куплен. Можешь надеть его!':skin.promoOnly?'Это эксклюзивный секретный дракон! Получить его можно только по промокоду KAYA.':'Посмотри, как выглядит дракон. Цена: 125 🪙. Предпросмотр бесплатный.'}else if(shopMode==='characters'){document.getElementById('gryReplay').hidden=true;drawChester(0,0,performance.now(),previewChesterSkin);document.getElementById('previewName').textContent=previewChesterSkin==='pumpkin'?'🎃 Честер в тыкве':'🐱 Честер';document.getElementById('previewStatus').textContent=previewChesterSkin==='pumpkin'?'🎃 Светящаяся тыковка с шапочкой-листиком!':'Белый котик с серыми полосками.'}else if(shopMode==='exchange'){document.getElementById('gryReplay').hidden=true;drawLure(0,0,performance.now());document.getElementById('previewName').textContent='🔄 Обмен приманок';document.getElementById('previewStatus').textContent='⭐ У тебя '+lureHeld+' приманок. За каждую получишь 5 🪙. Обмен можно делать сколько угодно раз.'}else if(shopMode==='bonuses'){document.getElementById('gryReplay').hidden=true;drawPawShield(0,0,performance.now());document.getElementById('previewName').textContent='🐾 Лапка-защитница';document.getElementById('previewStatus').textContent='Фиолетово-розовый щит спасает от одного укуса. В запасе: '+shieldCount+'. Цена: 60 🪙.'}else{document.getElementById('gryReplay').hidden=true;const skin=enemySkinInfo.find(s=>s.id===previewEnemySkin)||enemySkinInfo[0];monster(0,0,performance.now(),0,skin.id);document.getElementById('previewName').textContent=skin.emoji+' '+skin.name;document.getElementById('previewStatus').textContent=selectedEnemySkin===skin.id?'Этот вид врагов сейчас выбран.':ownedEnemySkins.includes(skin.id)?'Скин врагов уже куплен. Можешь надеть его!':'Посмотри, как выглядит монстр. Цена: '+(skin.id==='toxic'?150:100)+' 🪙. Предпросмотр бесплатный.'}ctx.restore()}finally{ctx=oldCtx;cell=oldCell;offx=oldOffX;offy=oldOffY}}// Real cat purring, public domain, by Mysid (Wikimedia Commons).
+ document.getElementById('gryReplay').hidden=false;document.getElementById('previewName').textContent=skin.emoji+' '+skin.name;document.getElementById('previewStatus').textContent=active?(sleeping?'💤 '+skin.name+' сладко спит и мурчит…':waking?'🐉 '+skin.name+' просыпается…':'🐾 '+skin.name+' машет тебе лапкой!'):selectedSkin===skin.id?'Этот дракон сейчас выбран.':ownedSkins.includes(skin.id)?'Скин уже куплен. Можешь надеть его!':skin.promoOnly?'Это эксклюзивный секретный дракон! Получить его можно только по промокоду KAYA.':'Посмотри, как выглядит дракон. Цена: 125 🪙. Предпросмотр бесплатный.'}else if(shopMode==='characters'){document.getElementById('gryReplay').hidden=true;drawChester(0,0,performance.now(),previewChesterSkin);document.getElementById('previewName').textContent=previewChesterSkin==='pumpkin'?'🎃 Честер в тыкве':'🐱 Честер';document.getElementById('previewStatus').textContent=previewChesterSkin==='pumpkin'?'🎃 Оранжевая тыковка и шапочка с листиком!':'Белый котик с серыми полосками.'}else if(shopMode==='exchange'){document.getElementById('gryReplay').hidden=true;drawLure(0,0,performance.now());document.getElementById('previewName').textContent='🔄 Обмен приманок';document.getElementById('previewStatus').textContent='⭐ У тебя '+lureHeld+' приманок. За каждую получишь 5 🪙. Обмен можно делать сколько угодно раз.'}else if(shopMode==='bonuses'){document.getElementById('gryReplay').hidden=true;drawPawShield(0,0,performance.now());document.getElementById('previewName').textContent='🐾 Лапка-защитница';document.getElementById('previewStatus').textContent='Фиолетово-розовый щит спасает от одного укуса. В запасе: '+shieldCount+'. Цена: 60 🪙.'}else{document.getElementById('gryReplay').hidden=true;const skin=enemySkinInfo.find(s=>s.id===previewEnemySkin)||enemySkinInfo[0];monster(0,0,performance.now(),0,skin.id);document.getElementById('previewName').textContent=skin.emoji+' '+skin.name;document.getElementById('previewStatus').textContent=selectedEnemySkin===skin.id?'Этот вид врагов сейчас выбран.':ownedEnemySkins.includes(skin.id)?'Скин врагов уже куплен. Можешь надеть его!':'Посмотри, как выглядит монстр. Цена: '+(skin.id==='toxic'?150:100)+' 🪙. Предпросмотр бесплатный.'}ctx.restore()}finally{ctx=oldCtx;cell=oldCell;offx=oldOffX;offy=oldOffY}}// Real cat purring, public domain, by Mysid (Wikimedia Commons).
 // https://commons.wikimedia.org/wiki/File:Purring_cat.oga
 // The clip plays only for about 1.5 seconds on shop preview taps.
 const gryPurrUrl='https://upload.wikimedia.org/wikipedia/commons/transcoded/d/db/Purring_cat.oga/Purring_cat.oga.mp3';
@@ -1167,7 +1113,7 @@ function flatMaze(th){
 function render(t){
 if(menuVisible){
  const old=[ctx,cell,offx,offy];
- try{ctx=document.getElementById('mascot').getContext('2d');ctx.clearRect(0,0,240,196);cell=127;offx=56;offy=42;dragon(0,0,t)}finally{[ctx,cell,offx,offy]=old}
+ try{ctx=document.getElementById('mascot').getContext('2d');ctx.clearRect(0,0,240,196);cell=127;offx=56;offy=42;if(activeCharacter==="chester")drawChester(0,0,t);else dragon(0,0,t)}finally{[ctx,cell,offx,offy]=old}
 }
 if(paused)t=pausedAt;ctx.clearRect(0,0,C.width,C.height);const th=activeTheme();flatMaze(th);if(hammerAiming&&playing&&hammerCount>0&&!paused){
  ctx.save();
