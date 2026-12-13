@@ -255,40 +255,6 @@ body.touch-mode.immersive-mode .lure-inventory{top:auto!important;bottom:calc(15
 .time-clock-inventory{position:absolute;right:12px;top:270px;z-index:8;width:78px;min-height:72px;border-radius:18px;border:2px solid #d3baffaa;background:rgba(69,44,104,.82);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 20px #20102c66;cursor:pointer;touch-action:manipulation}.time-clock-inventory[hidden]{display:none!important}.time-clock-inventory:disabled{opacity:.55}.time-clock-number{position:absolute;right:4px;top:3px;min-width:21px;height:21px;border-radius:50%;background:#dfc4ff;color:#48245b;font:bold 12px system-ui;display:grid;place-items:center}.time-clock-icon{font-size:27px}.time-clock-label{font-size:10px;font-weight:800}body.touch-mode.immersive-mode .time-clock-inventory{top:auto!important;bottom:calc(182px + env(safe-area-inset-bottom));right:8px;z-index:9;width:69px;min-height:67px}
 .crystal-compass{position:absolute;right:99px;top:270px;z-index:8;width:75px;min-height:70px;border-radius:17px;border:2px solid #d5b9ff9c;background:rgba(60,40,104,.82);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;font:700 29px system-ui;cursor:pointer;box-shadow:0 4px 16px #21123466;touch-action:manipulation}.crystal-compass span{font-size:11px}.crystal-compass[hidden]{display:none!important}.crystal-compass:disabled{opacity:.55}.crystal-compass.active{border-color:#ffe69a;box-shadow:0 0 15px #f4d0ffb3;background:rgba(100,58,140,.9)}body.touch-mode.immersive-mode .crystal-compass{top:auto!important;bottom:calc(182px + env(safe-area-inset-bottom));right:84px;z-index:9;width:69px;min-height:67px}
 
-/* Fantasy-art refresh: softly lit stone-and-amethyst interface. */
-.main-menu{
- background:radial-gradient(ellipse at 42% 16%,rgba(127,86,174,.38),transparent 58%),
- radial-gradient(ellipse at 85% 90%,rgba(65,105,71,.28),transparent 45%),
- linear-gradient(155deg,#241a38f3,#100d23f8)!important;
-}
-.menu-card,.shop-inner{
- background:linear-gradient(145deg,#493765 0%,#2d2248 42%,#211a35 100%)!important;
- border-color:#c9a8d7!important;
- box-shadow:inset 0 1px 0 #fff2,0 20px 60px #08051dbd,0 0 35px #ae78ec26!important;
-}
-.menu-card{border-radius:29px!important}
-.shop-inner{border-radius:25px!important}
-.shop-preview{
- background:radial-gradient(ellipse at 24% 45%,#72558a,#3a2a57 64%,#2b2144)!important;
- border-color:#9c80af!important;
- box-shadow:inset 0 2px 6px #ffffff16,0 6px 25px #0f092351!important;
-}
-.skin{
- background:linear-gradient(160deg,#35284e,#251d3a)!important;
- border-color:#836b9a!important;
- box-shadow:inset 0 1px #ffffff12,0 4px 12px #100a2238!important;
- transition:border-color .15s,background .15s,box-shadow .15s;
-}
-.skin:hover,.skin:focus-within{border-color:#d6b7ef!important;box-shadow:0 0 16px #a88bd33c!important}
-.skin.selected{border-color:#e7bbff!important;background:linear-gradient(155deg,#51406d,#302448)!important}
-.shop-tabs button{
- background:linear-gradient(180deg,#65517d,#47385f)!important;
- border-color:#9d83b6!important;
- box-shadow:inset 0 1px #fff2!important;
-}
-.shop-tabs button.active{background:linear-gradient(150deg,#b77de8,#8354c8)!important}
-@media(prefers-reduced-motion:reduce){.skin{transition:none!important}}
-
 #mascot{height:clamp(69px,14dvh,145px);width:auto;margin:auto}
 .main-menu .menu-card{padding:14px 18px}
 .main-menu .menu-card h2{font-size:clamp(23px,3.8vh,29px);margin:4px 0}
@@ -338,7 +304,7 @@ body.touch-mode:not(.immersive-mode) .stage>button:is(#lureInventory,#hammerInve
 body.touch-mode:not(.immersive-mode) .stage #pauseButton{font-size:0!important;width:44px!important}
 body.touch-mode:not(.immersive-mode) .stage #pauseButton:before{content:'II';font-size:17px}
 body.touch-mode:not(.immersive-mode) .stage #pauseButton[aria-pressed=true]:before{content:'▶'}
-body .main-menu .menu-card h2,body .main-menu .menu-card p{color:#fff3ff!important;text-shadow:0 2px 3px #241134!important}
+
 </style></head><body><main class="shell"><h1>🐉 Чиби-дракон: Кристальный лабиринт <span style="font-size:12px;white-space:nowrap;color:#c8f5dd;vertical-align:middle">✨ Каменный лабиринт · версия 41</span></h1><div class="hud"><span class="pill">Уровень: <b id="lvl">1</b></span><span class="pill">💚 Кристаллы: <b id="gems">0 / 3</b></span><span class="pill">💙 Ускорение: <b id="speedTime">—</b></span><span class="pill">🌟 Укрытия: <b id="shelters">2</b></span><span class="pill">🔥 Монстры: <b id="enemies">1</b></span><span class="pill">🪙 Монеты: <b id="coins">0</b></span><span class="pill">🏆 Пройдено: <b id="wins">0</b></span></div><div class="stage"><button id="lureInventory" class="lure-inventory" type="button" hidden aria-label="Положить звёздочку-приманку на пол"><span class="lure-number" id="lureCount">0</span><span class="lure-icon">⭐</span><span class="lure-label">Приманка</span><span class="lure-label" id="lureActionLabel">Найди ⭐</span></button><button id="hammerInventory" class="hammer-inventory" type="button" hidden aria-label="Использовать молоток: нажми на подсвеченную соседнюю стену"><span class="hammer-number" id="hammerCount">0</span><span class="hammer-icon">🔨</span><span class="hammer-label" id="hammerActionLabel">Молоток</span></button><button id="timeClockInventory" class="time-clock-inventory" type="button" hidden aria-label="Остановить монстров на шесть секунд"><span class="time-clock-number" id="timeClockCount">0</span><span class="time-clock-icon">⏳</span><span class="time-clock-label" id="timeClockLabel">Стоп-время</span></button><button id="crystalCompass" class="crystal-compass" type="button" hidden aria-pressed="false" aria-label="Включить компас к ближайшему кристаллу">🧭<span>Компас</span></button><button id="fullscreenButton" class="fullscreen-button" type="button" aria-pressed="false" title="Развернуть игру на весь экран">⛶ На весь экран</button><button class="pause-toggle" id="pauseButton" type="button" aria-pressed="false">⏸ Пауза</button><div class="pause-screen" id="pauseScreen"><div class="pause-card"><h2>🐉💤 Отдыхаем!</h2><p>Монстры подождут. Нажми «Продолжить» 💜</p><button id="pauseToMenu" class="pause-menu-button" type="button">🏠 Главное меню</button></div></div><canvas id="game" width="840" height="600" aria-label="Лабиринт с фиолетовым драконом, кристаллами и огненными монстрами"></canvas><section class="toast" id="overlay"><h2 id="ovtitle">Помоги чиби-дракону!</h2><p id="ovtext">Собери <strong>3 зелёных кристалла</strong>, избегай огненных монстров и войди в <strong>красный портал</strong>. Жёлтые порталы защищают, пока ты внутри; после выхода восстанавливаются 60 секунд. Управление: стрелки на клавиатуре или джойстик на телефоне.</p><button id="ovbutton">Начать игру ▶</button><button id="reviveButton" style="display:none;margin:9px 0 0;background:#e46ea9">💖 Возродиться за 55 🪙</button><p id="reviveNote" style="display:none;font-size:13px;margin:8px 0 0"></p></section></div><div class="foot"><span class="hint">⌨️ Стрелки · ⭐ Подбери приманку и нажми на неё в инвентаре · 🟢 Собери 3 кристалла · 🔴 Войди в портал · 🌟 Жёлтые порталы — укрытия на 60 секунд перезарядки · 🔥 Избегай врагов</span><button class="action" id="themeButton" title="Сменить оформление лабиринта">🎨 Тема: Фиолетовая</button><button class="action" id="musicButton" title="Включить или выключить музыку">🔇 Музыка: выкл.</button><span class="bonus-hud" id="shieldHud">🐾 Щит: 0</span><span class="bonus-hud" id="lureHud">✨ Приманка: —</span><button class="action" id="shopOpen">🛍️ Магазин</button><button class="action" id="restart">↻ Начать сначала</button></div><nav class="pad" aria-label="Сенсорное управление"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></nav><div class="joystick-area" aria-label="Управление драконом джойстиком"><div class="joystick-base" id="joystick" role="group" aria-label="Джойстик движения"><div class="joystick-thumb" id="joystickThumb">🐾</div></div></div><section class="shop-panel" id="shopPanel" role="dialog" aria-modal="true" aria-label="Магазин скинов"><div class="shop-inner"><div class="shop-head"><h2 id="shopTitle">🛍️ Магазин</h2><button class="action" id="shopClose">✕ Закрыть</button></div><p>Твои монеты: <span class="coin-amount" id="shopCoins">0 🪙</span><br>Первое прохождение: +10 🪙, повторное: +5 🪙. Скины драконов: 125 🪙. Ядовитый огонь: 150 🪙. Щит: 60 🪙. Приманка ⭐: 25 🪙. Молоток 🔨: 110 🪙.</p><div class="shop-tabs"><button id="shopTabDragons" class="active" type="button">🎨 Скины</button><button id="shopTabCharacters" type="button">🐱 Персонажи</button><button id="shopTabEnemies" type="button">🔥 Враги</button><button id="shopTabBonuses" type="button">✨ Бонусы</button><button id="shopTabExchange" type="button">🔄 Обмен</button></div><div class="shop-preview"><span class="gry-scene" aria-hidden="true">💤</span><canvas id="skinPreview" width="160" height="155" aria-label="Предпросмотр выбранного персонажа"></canvas><div><strong id="previewName">Гри</strong><p id="previewStatus">Выбери скин ниже, чтобы посмотреть его до покупки.</p><button id="gryReplay" class="gry-replay" type="button" hidden>💤 Разбудить дракончика 🐾</button></div></div><div class="shop-grid" id="skinGrid"></div></div></section></main><section class="main-menu" id="mainMenu" aria-label="Главное меню игры"><button type="button" id="menuShare" class="menu-share-button" title="Отправить ссылку на игру друзьям" aria-label="Поделиться игрой">🔗 Поделиться</button><button type="button" id="menuRewards" class="menu-rewards" aria-label="Открыть миссии и награды">🏆 Награды</button><div class="menu-secret" title="Секрет на фоне...">✦ LUNA150 ✦</div><div class="menu-card"><div class="menu-dragon" aria-hidden="true"><canvas id="mascot" width="240" height="196"></canvas></div><h2>Кристальный лабиринт</h2><p>Выбери дракончика и мир для приключения!</p><div class="menu-actions"><button id="menuPlay" type="button">▶ Играть</button><button id="menuLevels" type="button">🗺️ Уровни</button><button id="menuRewardsMain" type="button">🏆 Награды и миссии <span id="rewardReady" hidden>!</span></button><button id="menuShop" type="button">🛍️ Магазин драконов</button><button id="menuTheme" type="button">🎨 Тема: Фиолетовая</button><button id="menuMusic" type="button" aria-pressed="true">🎵 Музыка меню: вкл.</button><button id="menuPromo" type="button">🎁 Промокоды</button><div id="dandyAudioPicker" style="display:none;background:#342453d9;padding:12px;border-radius:15px;color:white;font-size:14px;text-align:center">🎹 Оригинальная инструментальная мелодия: сказочный электро-поп без вокала</div></div><p>💚 Три кристалла → красный портал 🔴</p></div><div class="menu-collab">колаборация с игрой котик в лабиринте</div></section><section class="rewards-panel" id="rewardsPanel" role="dialog" aria-modal="true" aria-label="Миссии и награды"><div class="rewards-card"><div class="rewards-top"><h2>🏆 Миссии и награды</h2><button type="button" id="rewardsClose">✕</button></div><p>Выполняй задания в лабиринте и забирай монеты! 💜</p><div id="rewardsList" class="rewards-list"></div><p class="rewards-note">Прогресс и полученные призы сохраняются на этом устройстве.</p></div></section><section class="promo-panel" id="promoPanel" role="dialog" aria-modal="true" aria-label="Промокоды"><div class="promo-card"><h2>🎁 Секретные промокоды</h2><p>Ищи тайные надписи на фоне меню! Каждый промокод можно применить только один раз.</p><form id="promoForm"><input id="promoInput" type="text" placeholder="Введи секретный код" maxlength="24" autocomplete="off" aria-label="Промокод"/><button type="submit">✨ Получить награду</button></form><p id="promoResult" role="status" aria-live="polite"></p><button type="button" id="promoClose">✕ Закрыть</button></div></section><section class="level-panel" id="levelPanel" role="dialog" aria-modal="true" aria-label="Выбор уровня"><div class="level-card"><div class="level-head"><h2>🗺️ Выбор уровня</h2><button class="action" id="closeLevels" type="button">✕ Назад</button></div><p class="level-help" id="levelHelp"></p><div class="level-grid" id="levelGrid"></div><h3 class="bonus-title">🎁 Бонус</h3><div class="bonus-grid" id="bonusGrid"></div><p class="level-help">✅ 1-й уровень: без монстров и укрытий. 🔥 Со 2-го уровня появляются монстры. 🌑 Каждый пятый уровень — блэкаут, без укрытий. 🔒 Закрытые уровни открываются после прохождения предыдущих.</p></div></section><div class="loading-screen" id="loadingScreen" role="status" aria-live="polite" aria-label="Загрузка игры">
 <div class="loading-stars"></div><div class="loading-card"><div class="loading-dragon" aria-hidden="true">💜🐉</div><h2>Кристальный лабиринт</h2><p>Дракончик готовится к приключению...</p><div class="loading-bar" aria-hidden="true"><div class="loading-fill"></div></div><div class="loading-sparkles" aria-hidden="true">✦ ✧ ✦</div></div></div><script>
 (()=>{'use strict';const themes=[
@@ -676,68 +642,123 @@ function moveMonsters(dt,now){
   if(!hiding&&m.x===player.x&&m.y===player.y&&monsterBite(now)){return}
  }
 }
-const center=(x,y)=>({x:offx+(x+.5)*cell,y:offy+(y+.5)*cell});function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()}function crystal(x,y,t){let p=center(x,y),r=cell*.27*(1+.06*Math.sin(t/250));ctx.save();ctx.translate(p.x,p.y);ctx.shadowColor='#6fffaa';ctx.shadowBlur=18;const gemGlow=ctx.createLinearGradient(-r,-r,r,r);gemGlow.addColorStop(0,'#e1ffb3');gemGlow.addColorStop(.45,'#63f18a');gemGlow.addColorStop(1,'#16b984');ctx.fillStyle=gemGlow;ctx.strokeStyle='#e2ffe6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-r*1.45);ctx.lineTo(r, -r*.3);ctx.lineTo(r*.67,r*.8);ctx.lineTo(0,r*1.35);ctx.lineTo(-r*.67,r*.8);ctx.lineTo(-r,-r*.3);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#c5ffe3';ctx.beginPath();ctx.moveTo(0,-r*1.2);ctx.lineTo(-r*.56,-r*.15);ctx.lineTo(0,r*.6);ctx.fill();ctx.fillStyle='rgba(0,91,68,.20)';ctx.beginPath();ctx.moveTo(0,r*1.35);ctx.lineTo(r*.67,r*.8);ctx.lineTo(r,-r*.3);ctx.lineTo(0,-r*1.45);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=Math.max(1,cell*.025);ctx.beginPath();ctx.moveTo(-r*.82,-r*.26);ctx.lineTo(0,-r*1.2);ctx.lineTo(r*.37,-r*.7);ctx.stroke();ctx.globalAlpha=.6;ctx.strokeStyle='#c0ff99';ctx.lineWidth=Math.max(.6,cell*.022);ctx.beginPath();ctx.ellipse(0,r*.98,r*1.25,r*.35,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
+const center=(x,y)=>({x:offx+(x+.5)*cell,y:offy+(y+.5)*cell});function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()}function crystal(x,y,t){let p=center(x,y),r=cell*.27*(1+.06*Math.sin(t/250));ctx.save();ctx.translate(p.x,p.y);ctx.shadowColor='#6fffaa';ctx.shadowBlur=18;ctx.fillStyle='#37f18c';ctx.strokeStyle='#c3ffdf';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-r*1.45);ctx.lineTo(r, -r*.3);ctx.lineTo(r*.67,r*.8);ctx.lineTo(0,r*1.35);ctx.lineTo(-r*.67,r*.8);ctx.lineTo(-r,-r*.3);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#c5ffe3';ctx.beginPath();ctx.moveTo(0,-r*1.2);ctx.lineTo(-r*.56,-r*.15);ctx.lineTo(0,r*.6);ctx.fill();ctx.fillStyle='rgba(0,91,68,.20)';ctx.beginPath();ctx.moveTo(0,r*1.35);ctx.lineTo(r*.67,r*.8);ctx.lineTo(r,-r*.3);ctx.lineTo(0,-r*1.45);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=Math.max(1,cell*.025);ctx.beginPath();ctx.moveTo(-r*.82,-r*.26);ctx.lineTo(0,-r*1.2);ctx.lineTo(r*.37,-r*.7);ctx.stroke();ctx.restore()}
+
 function drawLure(x,y,t,active=false){const p=center(x,y),r=cell*(active?.24:.22);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(t/550);ctx.shadowBlur=active?25:15;ctx.shadowColor='#ff9aff';ctx.fillStyle=active?'#ff75d8':'#ffc1ef';ctx.strokeStyle='#aa53db';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rad=i%2?r*.46:r;if(i)ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad);else ctx.moveTo(Math.cos(a)*rad,Math.sin(a)*rad)}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}function drawPawShield(x,y,t){const p=center(x,y),r=cell*.49;ctx.save();ctx.translate(p.x,p.y);ctx.shadowColor='#f48cff';ctx.shadowBlur=14;ctx.strokeStyle='#df8cfa';ctx.fillStyle='rgba(207,94,242,.20)';ctx.lineWidth=Math.max(2,cell*.075);ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.font='bold '+Math.max(13,cell*.42)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffd2f3';ctx.fillText('🐾',0,-r*.83);ctx.restore()}function strokeCircle(x,y,r,color,w=1.4){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}
 
 // Chester is a white chibi kitten with soft grey tabby stripes.
 function drawChester(x,y,t,chesterSkin=selectedChesterSkin){
+
  const p=center(x,y),u=cell/34,walk=playing&&!paused&&t-lastDragonWalkAt<190;
+
  const bob=walk?Math.abs(Math.sin(t/88))*2.3:Math.sin(t/330)*.65;
+
  ctx.save();ctx.translate(p.x,p.y+bob);ctx.scale(u,u);ctx.lineCap='round';ctx.lineJoin='round';
+
  ctx.shadowColor=chesterSkin==='pumpkin'?'#ffa844':'#cbd7f4';ctx.shadowBlur=chesterSkin==='pumpkin'?20:11;ctx.strokeStyle='#8b90a0';ctx.lineWidth=1.8;
+
  // Wavy striped tail behind Chester.
+
  ctx.beginPath();ctx.moveTo(10,12);ctx.bezierCurveTo(23,9,28,-1,18,-10);ctx.strokeStyle='#b3bac9';ctx.lineWidth=7;ctx.stroke();
+
  ctx.strokeStyle='#6f7889';ctx.lineWidth=2.7;for(const k of [0,1,2]){ctx.beginPath();ctx.moveTo(19+k*2,8-k*6);ctx.lineTo(24+k*1.1,7-k*6);ctx.stroke()}
+
  ctx.strokeStyle='#9399a6';ctx.lineWidth=1.7;
+
  // Little feet.
+
  for(const side of [-1,1]){ctx.fillStyle='#f9fbff';ctx.beginPath();ctx.ellipse(side*8,18,6,4.6,0,0,Math.PI*2);ctx.fill();ctx.stroke()}
+
  // Costume replaces Chester's body with a rounded glowing pumpkin.
+
  if(chesterSkin==='pumpkin'){
+
   ctx.save();ctx.shadowColor='#ffbb52';ctx.shadowBlur=18+Math.sin(t/390)*3;
-  ctx.fillStyle='#f68a24';ctx.strokeStyle='#b15c24';ctx.lineWidth=1.5;
+
+  ctx.fillStyle='#f68a24';ctx.strokeStyle='#b15c24';ctx.lineWidth=1.7;
+
   ctx.beginPath();ctx.ellipse(0,8,13.5,13.7,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-  ctx.shadowBlur=0;ctx.strokeStyle='#cc671c';ctx.lineWidth=1.05;
+
+  ctx.shadowBlur=0;ctx.strokeStyle='#cc671c';ctx.lineWidth=1.2;
+
   for(const stripe of [-7,-3.5,3.5,7]){ctx.beginPath();ctx.moveTo(stripe, -4);ctx.quadraticCurveTo(stripe*1.55,9,stripe,20);ctx.stroke()}
-  ctx.fillStyle='#ffb752';ctx.beginPath();ctx.ellipse(-4,5,3,8,-.25,0,Math.PI*2);ctx.fill();ctx.globalAlpha=.32;ctx.fillStyle='#fff8c6';ctx.beginPath();ctx.ellipse(-6,1,2.5,4,-.36,0,Math.PI*2);ctx.fill();ctx.restore();
+
+  ctx.fillStyle='#ffb752';ctx.beginPath();ctx.ellipse(-4,5,3,8,-.25,0,Math.PI*2);ctx.fill();ctx.restore();
+
  }else{
+
  ctx.fillStyle='#f9fbff';ctx.beginPath();ctx.ellipse(0,8,12.7,14,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+
  ctx.fillStyle='#e8edf4';ctx.beginPath();ctx.ellipse(0,11,7.6,8.4,0,0,Math.PI*2);ctx.fill();
+
  ctx.strokeStyle='#a3a9b7';ctx.lineWidth=2.4;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*11,4);ctx.lineTo(side*6,8);ctx.stroke()}
+
  }
+
  // Ears, pink inside.
+
  ctx.fillStyle='#f8fbff';ctx.strokeStyle='#888f9d';ctx.lineWidth=1.9;
+
  for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*8,-14);ctx.lineTo(side*14,-28);ctx.lineTo(side*1,-23);ctx.closePath();ctx.fill();ctx.stroke();
+
  ctx.fillStyle='#f4b6c8';ctx.beginPath();ctx.moveTo(side*8,-17);ctx.lineTo(side*12,-25);ctx.lineTo(side*3,-22);ctx.closePath();ctx.fill()}
+
  // Round head.
- ctx.fillStyle='#fff';ctx.strokeStyle='#8d95a5';ctx.beginPath();ctx.ellipse(0,-10,15.8,14.2,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.save();ctx.globalAlpha=.38;ctx.fillStyle='#e8f4ff';ctx.beginPath();ctx.ellipse(-7,-17,5.1,3.1,-.4,0,Math.PI*2);ctx.fill();ctx.restore();
+
+ ctx.fillStyle='#fff';ctx.strokeStyle='#8d95a5';ctx.beginPath();ctx.ellipse(0,-10,15.8,14.2,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+
  // Distinctive grey tabby forehead and cheek stripes.
+
  ctx.strokeStyle='#abb2c0';ctx.lineWidth=2.4;
+
  for(const n of [-1,0,1]){ctx.beginPath();ctx.moveTo(n*4,-22);ctx.lineTo(n*3,-16);ctx.stroke()}
+
  for(const side of [-1,1])for(const z of [0,1]){ctx.beginPath();ctx.moveTo(side*14,-12+z*5);ctx.lineTo(side*10,-11+z*5);ctx.stroke()}
+
  // Eyes and pink nose.
+
  const blink=Math.sin(t/520)>.985;
+
  ctx.fillStyle='#485c70';for(const side of [-1,1]){ctx.beginPath();if(blink)ctx.ellipse(side*6,-11,2.9,.7,0,0,Math.PI*2);else ctx.ellipse(side*6,-11,2.6,3.7,0,0,Math.PI*2);ctx.fill();
+
  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(side*6-.7,-12.3,.75,0,Math.PI*2);ctx.fill();ctx.fillStyle='#485c70'}
+
  ctx.fillStyle='#f2a7b8';ctx.beginPath();ctx.moveTo(-2,-5);ctx.lineTo(2,-5);ctx.lineTo(0,-2.5);ctx.closePath();ctx.fill();
+
  ctx.strokeStyle='#8e8e9e';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-2.5);ctx.lineTo(0,-.7);ctx.quadraticCurveTo(-3,2,-5,-1);ctx.moveTo(0,-.7);ctx.quadraticCurveTo(3,2,5,-1);ctx.stroke();
+
  ctx.strokeStyle='#b2b5bf';for(const side of [-1,1])for(let i=0;i<2;i++){ctx.beginPath();ctx.moveTo(side*4,-3+i*2);ctx.lineTo(side*15,-4+i*4);ctx.stroke()}
+
  if(chesterSkin==='pumpkin'){
+
  // Pumpkin-lid hat sitting between Chester's ears, with a little green stalk and leaves.
+
  ctx.save();ctx.shadowColor='#ffba51';ctx.shadowBlur=12;
+
  ctx.fillStyle='#ef8b2b';ctx.strokeStyle='#ac5e28';ctx.lineWidth=1.3;
+
  ctx.beginPath();ctx.moveTo(-12,-24);ctx.quadraticCurveTo(-9,-33,0,-31);ctx.quadraticCurveTo(10,-33,12,-24);ctx.quadraticCurveTo(1,-20,-12,-24);ctx.fill();ctx.stroke();
+
  ctx.shadowBlur=0;ctx.fillStyle='#448a42';ctx.beginPath();ctx.moveTo(-1,-30);ctx.quadraticCurveTo(-4,-37,1,-38);ctx.quadraticCurveTo(5,-36,3,-31);ctx.closePath();ctx.fill();
+
  ctx.fillStyle='#6da94f';ctx.beginPath();ctx.ellipse(6,-32,5,2.8,-.35,0,Math.PI*2);ctx.fill();ctx.restore();
+
  }
+
  ctx.restore();
+
 }
+
 let lastDragonWalkAt=-10000;
-function dragon(x,y,t,skinId=selectedSkin){const walking=playing&&!paused&&t-lastDragonWalkAt<190;const stride=walking?Math.sin(t/83):0;let p=center(x,y),s=cell/34,bob=walking?Math.abs(Math.sin(t/83))*2.7:Math.sin(t/300)*.55,blink=previewSleep?.08:(Math.sin(t/500)>0.94?0.18:1);const skin=(skinInfo.find(v=>v.id===skinId)||skinInfo[0]).palette;ctx.save();ctx.translate(p.x,p.y+bob);ctx.scale(s,s);if(walking)ctx.rotate(stride*.035);ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=skin.glow||'#c88cff';ctx.shadowBlur=18;ctx.strokeStyle=skin.outline;ctx.lineWidth=1.95;// Two alternating chibi feet, behind the belly, visibly stepping on each stride.
+
+function dragon(x,y,t,skinId=selectedSkin){const walking=playing&&!paused&&t-lastDragonWalkAt<190;const stride=walking?Math.sin(t/83):0;let p=center(x,y),s=cell/34,bob=walking?Math.abs(Math.sin(t/83))*2.7:Math.sin(t/300)*.55,blink=previewSleep?.08:(Math.sin(t/500)>0.94?0.18:1);const skin=(skinInfo.find(v=>v.id===skinId)||skinInfo[0]).palette;ctx.save();ctx.translate(p.x,p.y+bob);ctx.scale(s,s);if(walking)ctx.rotate(stride*.035);ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=skin.glow||'#c88cff';ctx.shadowBlur=18;ctx.strokeStyle=skin.outline;ctx.lineWidth=2.2;// Two alternating chibi feet, behind the belly, visibly stepping on each stride.
+
 ctx.strokeStyle=skin.outline;ctx.lineWidth=2.1;
+
 for(const side of [-1,1]){const lift=walking?Math.max(0,stride*side)*4.6:0;const shift=walking?stride*side*3.7:0;ctx.fillStyle=skin.body;ctx.beginPath();ctx.ellipse(side*8+shift,19-lift,6.1,5.4,side*.13,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=skin.belly;ctx.beginPath();ctx.ellipse(side*8+shift,21.4-lift,3.1,1.4,0,0,Math.PI*2);ctx.fill();}
-ctx.fillStyle=skin.body;ctx.beginPath();ctx.moveTo(-18,9);ctx.quadraticCurveTo(-26,5,-20,-2);ctx.quadraticCurveTo(-11,-11,-6,-2);ctx.quadraticCurveTo(-4,5,-8,11);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=skin.wings;ctx.beginPath();ctx.moveTo(-10,-3);ctx.lineTo(-18-previewFlap*.6,-20-previewFlap);ctx.lineTo(-3,-10);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(10,-2);ctx.lineTo(18+previewFlap*.6,-19-previewFlap);ctx.lineTo(7,-7);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=skin.body;ctx.beginPath();ctx.roundRect(-12,4,24,18,10);ctx.fill();ctx.stroke();ctx.fillStyle=skin.belly;ctx.beginPath();ctx.roundRect(-6,8,12,10,6);ctx.fill();ctx.stroke();ctx.save();ctx.globalAlpha=.23;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.ellipse(-3,10,2.4,4,-.3,0,Math.PI*2);ctx.fill();ctx.restore();const headGradient=ctx.createLinearGradient(-9,-22,11,12);headGradient.addColorStop(0,skin.horns);headGradient.addColorStop(.28,skin.head);headGradient.addColorStop(1,skin.body);ctx.fillStyle=headGradient;ctx.beginPath();ctx.arc(0,-5,15,0,Math.PI*2);ctx.fill();ctx.stroke();
-// Soft pearly highlight gives the chibi face a little more volume.
-ctx.save();ctx.globalAlpha=.22;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-6,-13,6.1,3.8,-.4,0,Math.PI*2);ctx.fill();ctx.restore();ctx.fillStyle=skin.horns;ctx.beginPath();ctx.moveTo(-10,-13);ctx.lineTo(-8,-28);ctx.lineTo(-1,-18);ctx.lineTo(4,-26);ctx.lineTo(10,-11);ctx.closePath();ctx.fill();ctx.stroke();if(skin.crown){ctx.fillStyle=skin.crown;ctx.strokeStyle=skin.outline;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(-11,-20);ctx.lineTo(-8,-31);ctx.lineTo(-2,-21);ctx.lineTo(1,-33);ctx.lineTo(6,-21);ctx.lineTo(11,-30);ctx.lineTo(13,-18);ctx.closePath();ctx.fill();ctx.stroke();circle(-8,-31,1.5,skin.crown);circle(1,-33,1.5,skin.crown);circle(11,-30,1.5,skin.crown)}ctx.fillStyle='#ffffff';ctx.beginPath();ctx.ellipse(-6,-6,5.2,6.6*blink,0,0,Math.PI*2);ctx.ellipse(6,-6,5.2,6.6*blink,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#30204f';ctx.beginPath();ctx.ellipse(-5.4,-5.6,2.5,3.2*blink,0,0,Math.PI*2);ctx.ellipse(6.7,-5.6,2.5,3.2*blink,0,0,Math.PI*2);ctx.fill();circle(-4.2,-7.4,.9,'#fff');circle(7.7,-7.4,.9,'#fff');ctx.fillStyle=skin.blush||'#ffb1df';ctx.beginPath();ctx.ellipse(-11,-.5,2.7,1.8,0,0,Math.PI*2);ctx.ellipse(11,-.5,2.7,1.8,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=skin.mouth||skin.outline;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-2.4,1.2);ctx.quadraticCurveTo(0,3.5,2.4,1.2);ctx.stroke();ctx.fillStyle=skin.tongue||'#ff79c7';ctx.beginPath();ctx.moveTo(-1,2.6);ctx.lineTo(0,4.2);ctx.lineTo(1,2.6);ctx.closePath();ctx.fill();ctx.fillStyle=skin.tail||skin.body;ctx.beginPath();ctx.moveTo(10,6);ctx.quadraticCurveTo(22,9,17,18);ctx.quadraticCurveTo(10,17,8,11);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=skin.horns;ctx.beginPath();ctx.moveTo(16,15);ctx.lineTo(20,20);ctx.lineTo(14,19);ctx.closePath();ctx.fill();ctx.stroke();if(skinId==='pink'){ctx.fillStyle='#fff0ad';ctx.strokeStyle='#c58938';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(15,-6);ctx.lineTo(17,-1);ctx.lineTo(22,-1);ctx.lineTo(18,2);ctx.lineTo(20,7);ctx.lineTo(15,4);ctx.lineTo(10,7);ctx.lineTo(12,2);ctx.lineTo(8,-1);ctx.lineTo(13,-1);ctx.closePath();ctx.fill();ctx.stroke()}if(skinId==='dandy'){ctx.save();ctx.shadowBlur=8;for(let j=0;j<6;j++){let a=j*Math.PI/3;circle(Math.cos(a)*5,-28+Math.sin(a)*5,3.4,['#ffb6d9','#fbe6a5','#cbadff'][j%3])}circle(0,-28,3.9,'#ffdc62');ctx.restore()}ctx.restore()}
+
+ctx.fillStyle=skin.body;ctx.beginPath();ctx.moveTo(-18,9);ctx.quadraticCurveTo(-26,5,-20,-2);ctx.quadraticCurveTo(-11,-11,-6,-2);ctx.quadraticCurveTo(-4,5,-8,11);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=skin.wings;ctx.beginPath();ctx.moveTo(-10,-3);ctx.lineTo(-18-previewFlap*.6,-20-previewFlap);ctx.lineTo(-3,-10);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(10,-2);ctx.lineTo(18+previewFlap*.6,-19-previewFlap);ctx.lineTo(7,-7);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=skin.body;ctx.beginPath();ctx.roundRect(-12,4,24,18,10);ctx.fill();ctx.stroke();ctx.fillStyle=skin.belly;ctx.beginPath();ctx.roundRect(-6,8,12,10,6);ctx.fill();ctx.stroke();ctx.fillStyle=skin.head;ctx.beginPath();ctx.arc(0,-5,15,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=skin.horns;ctx.beginPath();ctx.moveTo(-10,-13);ctx.lineTo(-8,-28);ctx.lineTo(-1,-18);ctx.lineTo(4,-26);ctx.lineTo(10,-11);ctx.closePath();ctx.fill();ctx.stroke();if(skin.crown){ctx.fillStyle=skin.crown;ctx.strokeStyle=skin.outline;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(-11,-20);ctx.lineTo(-8,-31);ctx.lineTo(-2,-21);ctx.lineTo(1,-33);ctx.lineTo(6,-21);ctx.lineTo(11,-30);ctx.lineTo(13,-18);ctx.closePath();ctx.fill();ctx.stroke();circle(-8,-31,1.5,skin.crown);circle(1,-33,1.5,skin.crown);circle(11,-30,1.5,skin.crown)}ctx.fillStyle='#ffffff';ctx.beginPath();ctx.ellipse(-6,-6,5.2,6.6*blink,0,0,Math.PI*2);ctx.ellipse(6,-6,5.2,6.6*blink,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#30204f';ctx.beginPath();ctx.ellipse(-5.4,-5.6,2.5,3.2*blink,0,0,Math.PI*2);ctx.ellipse(6.7,-5.6,2.5,3.2*blink,0,0,Math.PI*2);ctx.fill();circle(-4.2,-7.4,.9,'#fff');circle(7.7,-7.4,.9,'#fff');ctx.fillStyle=skin.blush||'#ffb1df';ctx.beginPath();ctx.ellipse(-11,-.5,2.7,1.8,0,0,Math.PI*2);ctx.ellipse(11,-.5,2.7,1.8,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=skin.mouth||skin.outline;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-2.4,1.2);ctx.quadraticCurveTo(0,3.5,2.4,1.2);ctx.stroke();ctx.fillStyle=skin.tongue||'#ff79c7';ctx.beginPath();ctx.moveTo(-1,2.6);ctx.lineTo(0,4.2);ctx.lineTo(1,2.6);ctx.closePath();ctx.fill();ctx.fillStyle=skin.tail||skin.body;ctx.beginPath();ctx.moveTo(10,6);ctx.quadraticCurveTo(22,9,17,18);ctx.quadraticCurveTo(10,17,8,11);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=skin.horns;ctx.beginPath();ctx.moveTo(16,15);ctx.lineTo(20,20);ctx.lineTo(14,19);ctx.closePath();ctx.fill();ctx.stroke();if(skinId==='pink'){ctx.fillStyle='#fff0ad';ctx.strokeStyle='#c58938';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(15,-6);ctx.lineTo(17,-1);ctx.lineTo(22,-1);ctx.lineTo(18,2);ctx.lineTo(20,7);ctx.lineTo(15,4);ctx.lineTo(10,7);ctx.lineTo(12,2);ctx.lineTo(8,-1);ctx.lineTo(13,-1);ctx.closePath();ctx.fill();ctx.stroke()}if(skinId==='dandy'){ctx.save();ctx.shadowBlur=8;for(let j=0;j<6;j++){let a=j*Math.PI/3;circle(Math.cos(a)*5,-28+Math.sin(a)*5,3.4,['#ffb6d9','#fbe6a5','#cbadff'][j%3])}circle(0,-28,3.9,'#ffdc62');ctx.restore()}ctx.restore()}
+
 function skinEffect(x,y,t,skinId){
  const spec=skinInfo.find(s=>s.id===skinId),type=spec?.effect;
  if(!type)return;
@@ -756,7 +777,9 @@ function skinEffect(x,y,t,skinId){
  }
  ctx.restore();
 }
-function monster(x,y,t,i,skinId=selectedEnemySkin){let p=center(x,y),s=cell/34,bob=Math.sin(t/140+i)*2.1,pal=(enemySkinInfo.find(v=>v.id===skinId)||enemySkinInfo[0]).palette;ctx.save();ctx.translate(p.x,p.y+bob);ctx.scale(s,s);ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=pal.shadow;ctx.shadowBlur=19;let flame=ctx.createRadialGradient(0,-4,2,0,0,20);flame.addColorStop(0,pal.core);flame.addColorStop(.28,pal.mid);flame.addColorStop(.62,pal.outer);flame.addColorStop(1,pal.edge);ctx.fillStyle=flame;ctx.strokeStyle=pal.stroke;ctx.lineWidth=2.1;ctx.beginPath();ctx.moveTo(-15,14);ctx.quadraticCurveTo(-24,0,-14,-11);ctx.lineTo(-10,-24);ctx.lineTo(-1,-14);ctx.lineTo(5,-30);ctx.lineTo(12,-14);ctx.lineTo(20,-21);ctx.quadraticCurveTo(27,0,15,14);ctx.quadraticCurveTo(8,20,0,18);ctx.quadraticCurveTo(-8,19,-15,14);ctx.closePath();ctx.fill();ctx.stroke();const flameFace=ctx.createRadialGradient(-5,-5,1,1,7,18);flameFace.addColorStop(0,pal.spark);flameFace.addColorStop(.5,pal.face);flameFace.addColorStop(1,pal.outer);ctx.fillStyle=flameFace;ctx.beginPath();ctx.arc(0,2,12.5,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=pal.eye;ctx.beginPath();ctx.ellipse(-5,-2,4.8,5.9,0,0,Math.PI*2);ctx.ellipse(6,-2,4.8,5.9,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=pal.pupil;ctx.beginPath();ctx.ellipse(-4,-1.5,2.3,2.8,0,0,Math.PI*2);ctx.ellipse(7,-1.5,2.3,2.8,0,0,Math.PI*2);ctx.fill();circle(-3.2,-3.4,.8,'#fff');circle(7.8,-3.4,.8,'#fff');ctx.save();ctx.globalAlpha=.7;ctx.fillStyle='#fff7c0';ctx.beginPath();ctx.ellipse(-8,-9,3.8,1.8,-.4,0,Math.PI*2);ctx.fill();ctx.restore();ctx.strokeStyle=pal.mouth;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(-8,8);ctx.quadraticCurveTo(0,13,8,8);ctx.stroke();ctx.fillStyle=pal.tongue;ctx.beginPath();ctx.moveTo(-2,8.5);ctx.lineTo(0,12);ctx.lineTo(2,8.5);ctx.closePath();ctx.fill();ctx.fillStyle=pal.spark;ctx.beginPath();ctx.moveTo(-4,-18);ctx.lineTo(-1,-24);ctx.lineTo(2,-16);ctx.closePath();ctx.moveTo(8,-14);ctx.lineTo(12,-20);ctx.lineTo(12,-12);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+function monster(x,y,t,i,skinId=selectedEnemySkin){let p=center(x,y),s=cell/34,bob=Math.sin(t/140+i)*2.1,pal=(enemySkinInfo.find(v=>v.id===skinId)||enemySkinInfo[0]).palette;ctx.save();ctx.translate(p.x,p.y+bob);ctx.scale(s,s);ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=pal.shadow;ctx.shadowBlur=19;let flame=ctx.createRadialGradient(0,-4,2,0,0,20);flame.addColorStop(0,pal.core);flame.addColorStop(.28,pal.mid);flame.addColorStop(.62,pal.outer);flame.addColorStop(1,pal.edge);ctx.fillStyle=flame;ctx.strokeStyle=pal.stroke;ctx.lineWidth=2.1;ctx.beginPath();ctx.moveTo(-15,14);ctx.quadraticCurveTo(-24,0,-14,-11);ctx.lineTo(-10,-24);ctx.lineTo(-1,-14);ctx.lineTo(5,-30);ctx.lineTo(12,-14);ctx.lineTo(20,-21);ctx.quadraticCurveTo(27,0,15,14);ctx.quadraticCurveTo(8,20,0,18);ctx.quadraticCurveTo(-8,19,-15,14);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=pal.face;ctx.beginPath();ctx.arc(0,2,12.5,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=pal.eye;ctx.beginPath();ctx.ellipse(-5,-2,4.8,5.9,0,0,Math.PI*2);ctx.ellipse(6,-2,4.8,5.9,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=pal.pupil;ctx.beginPath();ctx.ellipse(-4,-1.5,2.3,2.8,0,0,Math.PI*2);ctx.ellipse(7,-1.5,2.3,2.8,0,0,Math.PI*2);ctx.fill();circle(-3.2,-3.4,.8,'#fff');circle(7.8,-3.4,.8,'#fff');ctx.strokeStyle=pal.mouth;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(-8,8);ctx.quadraticCurveTo(0,13,8,8);ctx.stroke();ctx.fillStyle=pal.tongue;ctx.beginPath();ctx.moveTo(-2,8.5);ctx.lineTo(0,12);ctx.lineTo(2,8.5);ctx.closePath();ctx.fill();ctx.fillStyle=pal.spark;ctx.beginPath();ctx.moveTo(-4,-18);ctx.lineTo(-1,-24);ctx.lineTo(2,-16);ctx.closePath();ctx.moveTo(8,-14);ctx.lineTo(12,-20);ctx.lineTo(12,-12);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+
+
 
 function iglooHideout(h,t){const c=center(h.x,h.y),now=paused?pausedAt:performance.now(),remaining=Math.max(0,Math.ceil((h.readyAt-now)/1000)),ready=remaining===0;ctx.save();ctx.translate(c.x,c.y);ctx.globalAlpha=ready?1:.45;ctx.fillStyle=ready?'#eef8ff':'#b9c8d8';ctx.strokeStyle=ready?'#6fa9d9':'#7f95aa';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,cell*.28,Math.PI,0);ctx.lineTo(cell*.28,cell*.25);ctx.lineTo(-cell*.28,cell*.25);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=ready?'#c8e7fb':'#92a8bd';ctx.beginPath();ctx.arc(0,cell*.1,cell*.12,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#ffffff';ctx.fillRect(-cell*.2,-cell*.02,cell*.4,cell*.06);ctx.restore();if(!ready){ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+Math.max(10,Math.min(16,cell*.4))+'px system-ui';ctx.strokeStyle='#304b66';ctx.lineWidth=3;ctx.fillStyle='white';ctx.strokeText(remaining+'с',c.x,c.y-cell*.3);ctx.fillText(remaining+'с',c.x,c.y-cell*.3);ctx.restore()}}
 function yetiMonster(x,y,t,i){const p=center(x,y),s=cell/34,bob=Math.sin(t/170+i)*1.8;ctx.save();ctx.translate(p.x,p.y+bob);ctx.scale(s,s);ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor='#dff6ff';ctx.shadowBlur=14;ctx.fillStyle='#f6fcff';ctx.strokeStyle='#78a8d6';ctx.lineWidth=2.1;ctx.beginPath();ctx.roundRect?ctx.roundRect(-14,-3,28,24,12):(ctx.arc(0,0,1,0,1));ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,-9,11.5,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#cfe8fb';ctx.beginPath();ctx.moveTo(-10,-13);ctx.lineTo(-4,-21);ctx.lineTo(-1,-11);ctx.closePath();ctx.moveTo(10,-13);ctx.lineTo(4,-21);ctx.lineTo(1,-11);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-4,-10,3.9,4.8,0,0,Math.PI*2);ctx.ellipse(5,-10,3.9,4.8,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#204a75';ctx.beginPath();ctx.arc(-4,-10,1.9,0,Math.PI*2);ctx.arc(5,-10,1.9,0,Math.PI*2);ctx.fill();circle(-4.6,-11,.7,'#fff');circle(4.4,-11,.7,'#fff');ctx.fillStyle='#8bc6f2';ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(-2,-2);ctx.lineTo(2,-2);ctx.closePath();ctx.fill();ctx.strokeStyle='#5d89b8';ctx.beginPath();ctx.moveTo(-6,-3);ctx.quadraticCurveTo(0,1,6,-3);ctx.stroke();ctx.fillStyle='#e6f7ff';ctx.beginPath();ctx.moveTo(-16,1);ctx.quadraticCurveTo(-22,8,-14,13);ctx.quadraticCurveTo(-10,10,-10,4);ctx.closePath();ctx.moveTo(16,1);ctx.quadraticCurveTo(22,8,14,13);ctx.quadraticCurveTo(10,10,10,4);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#f4fdff';ctx.beginPath();ctx.moveTo(-10,17);ctx.lineTo(-6,24);ctx.lineTo(-1,16);ctx.closePath();ctx.moveTo(10,17);ctx.lineTo(6,24);ctx.lineTo(1,16);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
@@ -1049,140 +1072,12 @@ function softGroundShadow(x,y,scale=1){
  const p=center(x,y);ctx.save();ctx.fillStyle='rgba(8,5,24,.28)';ctx.beginPath();ctx.ellipse(p.x+cell*.055,p.y+cell*.22,cell*.30*scale,cell*.125*scale,-.1,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(8,5,24,.11)';ctx.beginPath();ctx.ellipse(p.x+cell*.06,p.y+cell*.24,cell*.40*scale,cell*.18*scale,-.1,0,Math.PI*2);ctx.fill();ctx.restore();
 }
 
-/* Refined fantasy-maze artwork: deterministic stonework and foliage. */
-function fantasyTileDetails(X,Y,gx,gy,isWall,th){
- const u=cell,seed=(gx*37+gy*71+gx*gy*13)>>>0;
- ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
- if(isWall){
-  // Rounded upper stone slab, recessed chinks, and gently mossy seams.
-  ctx.fillStyle='rgba(12,9,25,.15)';ctx.fillRect(X+u*.06,Y+u*.76,u*.9,u*.2);
-  ctx.strokeStyle='rgba(255,235,216,.23)';ctx.lineWidth=Math.max(.6,u*.032);
-  ctx.beginPath();ctx.moveTo(X+u*.12,Y+u*.11);ctx.lineTo(X+u*.79,Y+u*.11);
-  ctx.quadraticCurveTo(X+u*.87,Y+u*.13,X+u*.86,Y+u*.23);ctx.stroke();
-  ctx.strokeStyle='rgba(34,20,48,.25)';ctx.lineWidth=Math.max(.5,u*.024);
-  ctx.beginPath();ctx.moveTo(X+u*.14,Y+u*.63);ctx.lineTo(X+u*.37,Y+u*.61);
-  ctx.lineTo(X+u*.46,Y+u*.71);ctx.stroke();
-  if(seed%4===0){
-   const mx=X+u*(.24+(seed%5)*.11),my=Y+u*.09;
-   ctx.fillStyle='rgba(86,148,91,.83)';
-   for(let j=0;j<3;j++){
-    ctx.beginPath();ctx.ellipse(mx+j*u*.075,my+(j%2)*u*.06,u*.14,u*.056,j*.35,0,Math.PI*2);ctx.fill();
-   }
-   ctx.strokeStyle='rgba(88,124,80,.72)';ctx.lineWidth=Math.max(.6,u*.023);
-   ctx.beginPath();ctx.moveTo(mx,my);ctx.quadraticCurveTo(mx+u*.07,my+u*.25,mx+u*.15,my+u*.37);ctx.stroke();
-  }
-  if(seed%13===0){
-   ctx.strokeStyle='rgba(224,195,245,.25)';ctx.lineWidth=Math.max(.6,u*.025);
-   ctx.beginPath();ctx.arc(X+u*.56,Y+u*.51,u*.14,-.4,Math.PI*1.12);ctx.stroke();
-  }
- }else{
-  // Cobblestone surface with a subtle light-catching edge.
-  ctx.fillStyle='rgba(255,235,207,.045)';ctx.beginPath();
-  ctx.roundRect(X+u*.085,Y+u*.10,u*.82,u*.69,u*.12);ctx.fill();
-  ctx.strokeStyle='rgba(229,192,226,.13)';ctx.lineWidth=Math.max(.6,u*.026);
-  ctx.beginPath();ctx.moveTo(X+u*.12,Y+u*.14);ctx.lineTo(X+u*.83,Y+u*.14);
-  ctx.moveTo(X+u*.09,Y+u*.79);ctx.lineTo(X+u*.83,Y+u*.79);ctx.stroke();
-  if(seed%7===0){
-   ctx.strokeStyle='rgba(111,164,101,.66)';ctx.lineWidth=Math.max(.7,u*.033);
-   const bx=X+u*(.18+(seed%4)*.17),by=Y+u*.78;
-   ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx-u*.025,by-u*.18,bx-u*.10,by-u*.23);
-   ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx+u*.02,by-u*.20,bx+u*.12,by-u*.22);ctx.stroke();
-  }
-  if(seed%23===0){
-   ctx.fillStyle='rgba(255,226,194,.57)';
-   ctx.beginPath();ctx.arc(X+u*.65,Y+u*.29,Math.max(.7,u*.039),0,Math.PI*2);ctx.fill();
-  }
- }
- ctx.restore();
-}
-function fantasyPortal(p,t,ready){
- const pulse=(Math.sin(t/350)+1)*.5,u=cell;
- ctx.save();ctx.translate(p.x,p.y);
- // Stone arch outside the glowing portal, complete with keystone.
- ctx.shadowColor=ready?'#ff7b99':'#6e3759';ctx.shadowBlur=ready?u*.48:u*.15;
- ctx.fillStyle='#77516f';ctx.strokeStyle='#c393b0';ctx.lineWidth=Math.max(1,u*.075);
- ctx.beginPath();ctx.ellipse(0,0,u*.43,u*.49,0,0,Math.PI*2);ctx.fill();ctx.stroke();
- ctx.fillStyle=ready?'#f24b72':'#69394f';ctx.beginPath();
- ctx.ellipse(0,0,u*.33,u*.39,0,0,Math.PI*2);ctx.fill();
- ctx.shadowBlur=ready?u*.40:0;
- const vortex=ctx.createRadialGradient(0,0,u*.04,0,0,u*.33);
- vortex.addColorStop(0,ready?'#ffd0b6':'#986175');
- vortex.addColorStop(.42,ready?'#f95d86':'#6a3959');
- vortex.addColorStop(1,ready?'#8a265b':'#392741');
- ctx.fillStyle=vortex;ctx.beginPath();ctx.ellipse(0,0,u*.28,u*.34,0,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle=ready?'rgba(255,215,221,.85)':'rgba(186,134,168,.33)';
- ctx.lineWidth=Math.max(1,u*.045);
- ctx.beginPath();ctx.arc(0,0,u*(.12+pulse*.055),t/780,t/780+Math.PI*1.55);ctx.stroke();
- ctx.fillStyle='#b88da1';ctx.shadowBlur=0;ctx.beginPath();
- ctx.moveTo(-u*.21,-u*.39);ctx.lineTo(0,-u*.52);ctx.lineTo(u*.21,-u*.39);
- ctx.lineTo(u*.10,-u*.32);ctx.lineTo(-u*.10,-u*.32);ctx.closePath();ctx.fill();
- ctx.fillStyle=ready?'#ffe3bd':'#d7aabd';ctx.beginPath();ctx.arc(0,-u*.39,u*.056,0,Math.PI*2);ctx.fill();
- ctx.restore();
-}
-
-
-/* New illustrated tiles: visibly replace old orange cubic maze blocks. */
-function paintedMazeTile(X,Y,gx,gy,isWall,th){
- const u=cell,seed=(gx*37+gy*71+gx*gy*13)>>>0;
- const icy=th.name==='Ледяная'||th.name==='Снежная'||th.enemy==='yeti'||th.enemy==='rest';
- const forest=th.enemy==='wolf';
- const base=isWall?(icy?'#708aa4':forest?'#596e71':'#706080'):(icy?'#31465d':forest?'#353f38':'#353049');
- const top=isWall?(icy?'#adcadc':forest?'#91a59a':'#aa96b1'):(icy?'#425d72':forest?'#445249':'#494058');
- const side=isWall?(icy?'#455b77':forest?'#364c50':'#423952'):(icy?'#263b4e':forest?'#28372f':'#272438');
- ctx.save();ctx.translate(X,Y);
- if(isWall){
-  // Chunky rounded, light-facing lavender/blue stone with shaded volume.
-  ctx.fillStyle='#211c30';ctx.beginPath();ctx.roundRect(u*.035,u*.08,u*.95,u*.9,u*.13);ctx.fill();
-  ctx.fillStyle=base;ctx.beginPath();ctx.roundRect(u*.045,u*.045,u*.88,u*.75,u*.15);ctx.fill();
-  ctx.fillStyle=side;ctx.beginPath();
-  ctx.moveTo(u*.045,u*.58);ctx.lineTo(u*.23,u*.76);ctx.lineTo(u*.81,u*.76);
-  ctx.lineTo(u*.93,u*.59);ctx.lineTo(u*.93,u*.85);ctx.lineTo(u*.12,u*.85);ctx.closePath();ctx.fill();
-  ctx.fillStyle=top;ctx.beginPath();ctx.roundRect(u*.10,u*.09,u*.72,u*.42,u*.12);ctx.fill();
-  ctx.fillStyle='rgba(255,245,242,.23)';ctx.beginPath();ctx.roundRect(u*.17,u*.14,u*.47,u*.11,u*.05);ctx.fill();
-  ctx.strokeStyle='rgba(36,26,51,.42)';ctx.lineWidth=Math.max(.65,u*.028);
-  ctx.beginPath();ctx.moveTo(u*.14,u*.49);ctx.lineTo(u*.42,u*.53);ctx.lineTo(u*.52,u*.62);ctx.stroke();
-  if(seed%4===0){
-   ctx.fillStyle=icy?'#a4d8de':'#638e73';
-   ctx.beginPath();ctx.ellipse(u*.26,u*.12,u*.15,u*.07,.45,0,Math.PI*2);ctx.fill();
-   ctx.beginPath();ctx.ellipse(u*.38,u*.10,u*.14,u*.055,-.2,0,Math.PI*2);ctx.fill();
-  }
-  if(seed%19===0){
-   ctx.fillStyle='#c9a7d3';ctx.beginPath();ctx.arc(u*.72,u*.39,u*.038,0,Math.PI*2);ctx.fill();
-  }
- }else{
-  // Flagstone path, illuminated edges and small natural details.
-  ctx.fillStyle=base;ctx.fillRect(0,0,u+.6,u+.6);
-  ctx.fillStyle=top;ctx.beginPath();ctx.roundRect(u*.065,u*.08,u*.84,u*.76,u*.12);ctx.fill();
-  ctx.fillStyle=side;ctx.beginPath();
-  ctx.moveTo(u*.10,u*.67);ctx.lineTo(u*.80,u*.67);ctx.lineTo(u*.9,u*.83);ctx.lineTo(u*.1,u*.83);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(241,212,239,.23)';ctx.lineWidth=Math.max(.6,u*.025);
-  ctx.beginPath();ctx.moveTo(u*.13,u*.16);ctx.lineTo(u*.74,u*.16);ctx.stroke();
-  if(seed%7===0){
-   ctx.strokeStyle=icy?'#a7d8dc':'#83a47c';ctx.lineWidth=Math.max(.7,u*.035);
-   ctx.beginPath();ctx.moveTo(u*.35,u*.70);ctx.lineTo(u*.3,u*.50);
-   ctx.moveTo(u*.35,u*.7);ctx.lineTo(u*.45,u*.48);ctx.stroke();
-  }
-  if(seed%17===0){
-   ctx.fillStyle='#c3a2c9';ctx.beginPath();ctx.arc(u*.7,u*.44,u*.04,0,Math.PI*2);ctx.fill();
-  }
- }
- ctx.restore();
-}
-
 function render(t){
 if(menuVisible){
  const old=[ctx,cell,offx,offy];
  try{ctx=document.getElementById('mascot').getContext('2d');ctx.clearRect(0,0,240,196);cell=127;offx=56;offy=42;dragon(0,0,t)}finally{[ctx,cell,offx,offy]=old}
 }
-if(paused)t=pausedAt;ctx.clearRect(0,0,C.width,C.height);const th=activeTheme();ctx.fillStyle=th.base;ctx.fillRect(0,0,C.width,C.height);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
- const X=offx+x*cell,Y=offy+y*cell;
- paintedMazeTile(X,Y,x,y,maze[y][x],th);
- if(!maze[y][x]){
-  if(th.enemy==='wolf')forestPawPrint(X,Y,cell,x,y);
-  if(th.enemy==='twisted')dandyDecor(X,Y,cell,x,y,t);
- }
-}
-if(hammerAiming&&playing&&hammerCount>0&&!paused){
+if(paused)t=pausedAt;ctx.clearRect(0,0,C.width,C.height);const th=activeTheme();ctx.fillStyle=th.base;ctx.fillRect(0,0,C.width,C.height);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let X=offx+x*cell,Y=offy+y*cell;if(maze[y][x]){if(th.enemy==='wolf'){bushWall(X,Y,cell,(x+y)%2?'a':'b')}else{ctx.fillStyle=th.enemy==='twisted'?['#f7a1ca','#f8d47b','#95e6bb','#a3bff9','#c9a5ef'][(x*3+y*7)%5]:(x+y)%2?th.wallA:th.wallB;ctx.fillRect(X+.6,Y+.6,cell-.8,cell-.8);ctx.fillStyle=th.wallLight;ctx.fillRect(X+2,Y+2,cell-4,Math.max(2,cell*.09));ctx.fillStyle=th.wallShade;ctx.fillRect(X+cell*.83,Y+cell*.19,cell*.12,cell*.75);raisedWallDetails(X,Y);if(th.enemy!=='twisted'&&th.enemy!=='wolf'){ctx.save();ctx.globalAlpha=.20;ctx.strokeStyle='#fff7e0';ctx.lineWidth=Math.max(.6,cell*.023);ctx.strokeRect(X+cell*.08,Y+cell*.12,cell*.77,cell*.72);ctx.beginPath();ctx.moveTo(X+cell*.15,Y+cell*.48);ctx.lineTo(X+cell*.46,Y+cell*.48);ctx.moveTo(X+cell*.54,Y+cell*.25);ctx.lineTo(X+cell*.54,Y+cell*.78);ctx.stroke();ctx.restore()}}}else{ctx.fillStyle=(x+y)%2?th.floorA:th.floorB;ctx.fillRect(X,Y,cell+.3,cell+.3);if(th.enemy!=='twisted'){ctx.save();ctx.globalAlpha=.18;ctx.strokeStyle='#fff3d4';ctx.lineWidth=Math.max(.5,cell*.018);ctx.strokeRect(X+cell*.08,Y+cell*.08,cell*.84,cell*.84);ctx.restore()}ctx.save();ctx.fillStyle='rgba(255,255,255,.09)';ctx.fillRect(X+cell*.07,Y+cell*.07,cell*.79,Math.max(1,cell*.045));ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(X+cell*.08,Y+cell*.90,cell*.82,Math.max(1,cell*.04));ctx.restore();circle(X+cell*.5,Y+cell*.5,Math.max(.6,cell*.018),th.dot);if(th.enemy==='wolf')forestPawPrint(X,Y,cell,x,y);if(th.enemy==='twisted')dandyDecor(X,Y,cell,x,y,t)}}if(hammerAiming&&playing&&hammerCount>0&&!paused){
  ctx.save();
  for(const [dx,dy] of dirs){const x=player.x+dx,y=player.y+dy;if(!canBreakWall(x,y))continue;
   const X=offx+x*cell,Y=offy+y*cell;ctx.fillStyle='rgba(255,219,103,.42)';ctx.fillRect(X+2,Y+2,cell-4,cell-4);
@@ -1191,7 +1086,7 @@ if(hammerAiming&&playing&&hammerCount>0&&!paused){
  }
  ctx.restore();
 }
-if(th.enemy==='spider')halloweenDecor(t);let pp=center(portal.x,portal.y),ready=gems.every(g=>g.taken);fantasyPortal(pp,t,ready);for(let h of hideouts)isSnowBonus()?iglooHideout(h,t):yellowPortal(h,t);drawSecretStar(t);for(let g of gems)if(!g.taken){softGroundShadow(g.x,g.y,.72);crystal(g.x,g.y,t)}for(const potion of speedPotions)if(!potion.taken)drawSpeedPotion(potion.x,potion.y,t);for(const lure of lures)if(!lure.taken)drawLure(lure.x,lure.y,t);drawCometEvent(t);if(lureTarget&&t<lureUntil)drawLure(lureTarget.x,lureTarget.y,t,true);monsters.forEach((m,i)=>{ // Animate each monster continuously between its pathfinding waypoints.
+if(th.enemy==='spider')halloweenDecor(t);let pp=center(portal.x,portal.y),ready=gems.every(g=>g.taken),pulse=Math.sin(t/230);ctx.save();ctx.translate(pp.x,pp.y);ctx.shadowBlur=ready?25:11;ctx.shadowColor='#ff3249';ctx.fillStyle=ready?'#f93a52':'#803046';ctx.beginPath();ctx.ellipse(0,0,cell*.35+2*pulse,cell*.43+1*pulse,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=ready?'#621b87':'#49213b';ctx.beginPath();ctx.ellipse(0,0,cell*.24,cell*.32,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=ready?'#ff9a99':'#9e6672';ctx.lineWidth=2;ctx.stroke();ctx.restore();for(let h of hideouts)isSnowBonus()?iglooHideout(h,t):yellowPortal(h,t);drawSecretStar(t);for(let g of gems)if(!g.taken){softGroundShadow(g.x,g.y,.72);crystal(g.x,g.y,t)}for(const potion of speedPotions)if(!potion.taken)drawSpeedPotion(potion.x,potion.y,t);for(const lure of lures)if(!lure.taken)drawLure(lure.x,lure.y,t);drawCometEvent(t);if(lureTarget&&t<lureUntil)drawLure(lureTarget.x,lureTarget.y,t,true);monsters.forEach((m,i)=>{ // Animate each monster continuously between its pathfinding waypoints.
  const ratio=Math.min(1,Math.max(0,(m.clock||0)/Math.max(1,m.delay||200)));
  const ease=ratio*ratio*(3-2*ratio);
  const mx=(m.prevX??m.x)+((m.x)-(m.prevX??m.x))*ease;
